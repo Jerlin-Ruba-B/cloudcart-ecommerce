@@ -1,12 +1,12 @@
 
 const express = require('express');
 const cors = require('cors')
-// const dotenv = require('dotenv')
-// dotenv.config()
 
 require('dotenv').config();
 
 const app = express();
+
+const productRoutes = require('./routes/productRoute')
 
 const connectDB = require('./config/db');
 
@@ -16,29 +16,33 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Welcome route
-app.get('/', (req, res) => {
-    res.send('Welcome to CloudCart API!');
-});
+app.use('/api/products',productRoutes)
 
-// Health check route
-app.get('/health', (req, res) => {
-    res.json({
-        status: 'success',
-        message: 'CloudCart backend is running!',
-        timestamp: new Date()
-    });
-});
+// // Welcome route
+// app.get('/', (req, res) => {
+//     res.send('Welcome to CloudCart API!');
+// });
 
-app.get('/api/info', (req, res) => {
-    res.json({
-        application: 'CloudCart',
-        version: '1.0.0',
-        description: 'E-Commerce Platform API',
-        status: 'Running',
-        message: 'Welcome to CloudCart! Backend connected successfully.'
-    });
-});
+// // Health check route
+// app.get('/health', (req, res) => {
+//     res.json({
+//         status: 'success',
+//         message: 'CloudCart backend is running!',
+//         timestamp: new Date()
+//     });
+// });
+
+// app.get('/api/info', (req, res) => {
+//     res.json({
+//         application: 'CloudCart',
+//         version: '1.0.0',
+//         description: 'E-Commerce Platform API',
+//         status: 'Running',
+//         message: 'Welcome to CloudCart! Backend connected successfully.'
+//     });
+// });
+
+
 
 // Start server
 const PORT = process.env.PORT || 3000;

@@ -9,6 +9,7 @@ const app = express();
 const productRoutes = require('./routes/productRoute')
 const authRoutes = require('./routes/authRoute')
 const cartRoutes = require('./routes/cartRoute')
+const orderRoutes = require('./routes/orderRoute')
 
 const connectDB = require('./config/db');
 
@@ -21,6 +22,7 @@ app.use(express.json());
 app.use('/api/products',productRoutes)
 app.use('/api/auth',authRoutes)
 app.use('/api/cart',cartRoutes)
+app.use('/api/order',orderRoutes)
 
 // // Welcome route
 // app.get('/', (req, res) => {
